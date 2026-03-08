@@ -1,5 +1,5 @@
 #!/bin/bash
-# MusicMovers + Cloudflare Tunnel 起動
+# PCSound2Web + Cloudflare Tunnel 起動
 
 set -e
 
@@ -7,7 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_DIR"
 
-echo "Starting MusicMovers..."
+echo "Starting PCSound2Web..."
 npm run start &
 APP_PID=$!
 sleep 2

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "=== MusicMovers Setup ==="
+echo "=== PCSound2Web Setup ==="
 
 # Homebrew確認
 if ! command -v brew &> /dev/null; then

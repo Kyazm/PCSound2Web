@@ -1,5 +1,5 @@
 #!/bin/bash
-# audiomovers - MusicMovers + Cloudflare Tunnel グローバルコマンド
+# pc-sound2web - PCSound2Web + Cloudflare Tunnel グローバルコマンド
 
 set -e
 
@@ -15,7 +15,7 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 cd "$PROJECT_DIR"
 
-echo "Starting MusicMovers..."
+echo "Starting PCSound2Web..."
 npm run start &
 APP_PID=$!
 sleep 2

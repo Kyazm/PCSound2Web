@@ -1,7 +1,7 @@
 services:
   cloudflared:
     image: cloudflare/cloudflared:latest
-    container_name: musicmovers-tunnel
+    container_name: pc-sound2web-tunnel
     restart: unless-stopped
     command: tunnel --no-autoupdate --url http://host.docker.internal:8080
     extra_hosts:
@@ -9,7 +9,7 @@ services:
 
   url-watcher:
     image: alpine:latest
-    container_name: musicmovers-url-watcher
+    container_name: pc-sound2web-url-watcher
     depends_on:
       - cloudflared
     volumes:
@@ -23,7 +23,7 @@ services:
         echo "Waiting for tunnel URL..."
         # 現在時刻から1秒前以降のログのみを監視（過去のログを無視）
         sleep 2
-        docker logs -f --since 1s musicmovers-tunnel 2>&1 | while read line; do
+        docker logs -f --since 1s pc-sound2web-tunnel 2>&1 | while read line; do
           URL=$$(echo "$$line" | grep -o "https://[a-z0-9-]*\.trycloudflare\.com" || true)
           if [ -n "$$URL" ]; then
             echo "$$URL" > /output/tunnel_url.txt

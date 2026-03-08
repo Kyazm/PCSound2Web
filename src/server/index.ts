@@ -1,5 +1,5 @@
 /**
- * MusicMovers Server
+ * PCSound2Web Server
  *
  * macOSのシステム音声を24bit PCMでキャプチャし、WebSocketでブラウザに配信
  *
@@ -135,7 +135,7 @@ function startCapture(): void {
 httpServer.listen(PORT, () => {
   console.log(`
 ╔══════════════════════════════════════════════════╗
-║  MusicMovers - PCM Audio Streaming               ║
+║  PCSound2Web - PCM Audio Streaming                ║
 ╠══════════════════════════════════════════════════╣
 ║  http://localhost:${PORT}/                          ║
 ║  Device: ${AUDIO_DEVICE.padEnd(37)} ║

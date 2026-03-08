@@ -1,5 +1,5 @@
 #!/bin/bash
-# MusicMovers + Cloudflare Tunnel 起動スクリプト
+# PCSound2Web + Cloudflare Tunnel 起動スクリプト
 
 set -e
 
@@ -8,14 +8,14 @@ npm run start &
 APP_PID=$!
 
 # トンネル起動
-cloudflared tunnel run musicmovers &
+cloudflared tunnel run pc-sound2web &
 TUNNEL_PID=$!
 
 # 終了処理
 trap "kill $APP_PID $TUNNEL_PID 2>/dev/null" EXIT
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "MusicMovers is running!"
+echo "PCSound2Web is running!"
 echo "Public URL: http://figjam.llc"
 echo "Local URL:  http://localhost:8080"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

@@ -1,6 +1,6 @@
 # Cloudflare Tunnel 実装計画
 
-MusicMoversをインターネット上に公開するためのCloudflare Tunnelセットアップ手順。
+PCSound2Webをインターネット上に公開するためのCloudflare Tunnelセットアップ手順。
 
 ## アーキテクチャ
 
@@ -20,7 +20,7 @@ MusicMoversをインターネット上に公開するためのCloudflare Tunnel�
 ┌─────────────────────────────────────────────────────────────────┐
 │  macOS                                                          │
 │  ┌────────────────┐    ┌──────────────────┐                     │
-│  │  cloudflared   │←──→│  MusicMovers     │                     │
+│  │  cloudflared   │←──→│  PCSound2Web     │                     │
 │  │  (デーモン)     │    │  localhost:8080  │                     │
 │  └────────────────┘    └──────────────────┘                     │
 │                              ↑                                   │
@@ -59,7 +59,7 @@ cloudflared tunnel login
 ### 2.1 トンネル作成
 
 ```bash
-cloudflared tunnel create musicmovers
+cloudflared tunnel create pc-sound2web
 ```
 
 トンネルIDとcredentialsファイルが生成される。
@@ -67,10 +67,10 @@ cloudflared tunnel create musicmovers
 ### 2.2 DNSレコード設定
 
 ```bash
-cloudflared tunnel route dns musicmovers music.your-domain.com
+cloudflared tunnel route dns pc-sound2web music.your-domain.com
 
 >>Tunnel credentials written to /Users/matsumotokazuki/.cloudflared/ff73ba7e-06df-43a4-a8ae-b283226c109a.json. cloudflared chose this file based on where your origin certificate was found. Keep this file secret. To revoke these credentials, delete the tunnel.
->>Created tunnel musicmovers with id ff73ba7e-06df-43a4-a8ae-b283226c109a
+>>Created tunnel pc-sound2web with id ff73ba7e-06df-43a4-a8ae-b283226c109a
 ```
 
 CNAMEレコードが自動作成される。
@@ -105,7 +105,7 @@ ingress:
 
 ```bash
 #!/bin/bash
-# MusicMovers + Cloudflare Tunnel 起動スクリプト
+# PCSound2Web + Cloudflare Tunnel 起動スクリプト
 
 set -e
 
@@ -114,14 +114,14 @@ npm run start &
 APP_PID=$!
 
 # トンネル起動
-cloudflared tunnel run musicmovers &
+cloudflared tunnel run pc-sound2web &
 TUNNEL_PID=$!
 
 # 終了処理
 trap "kill $APP_PID $TUNNEL_PID 2>/dev/null" EXIT
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "MusicMovers is running!"
+echo "PCSound2Web is running!"
 echo "Public URL: https://music.your-domain.com"
 echo "Local URL:  http://localhost:8080"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -171,7 +171,7 @@ cloudflared service install
 
 ```bash
 # ログを確認
-cloudflared tunnel run musicmovers --loglevel debug
+cloudflared tunnel run pc-sound2web --loglevel debug
 ```
 
 ### WebSocketが動作しない

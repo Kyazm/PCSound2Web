@@ -1,16 +1,16 @@
 # Docker Compose + Cloudflare Tunnel 実装計画
 
-MusicMoversをDocker Composeとcloudflaredで公開するセットアップ手順。
+PCSound2WebをDocker Composeとcloudflaredで公開するセットアップ手順。
 
 ## 制約事項
 
-**重要**: BlackHoleはmacOSカーネルレベルのオーディオドライバのため、MusicMovers自体はDockerコンテナ内で実行できません。
+**重要**: BlackHoleはmacOSカーネルレベルのオーディオドライバのため、PCSound2Web自体はDockerコンテナ内で実行できません。
 
 そのため、以下のハイブリッド構成を採用します：
 
 | コンポーネント | 実行環境 | 理由 |
 |---------------|---------|------|
-| MusicMovers | ホスト（macOS） | BlackHole + sox が必要 |
+| PCSound2Web | ホスト（macOS） | BlackHole + sox が必要 |
 | cloudflared | Docker | 管理が容易 |
 
 ## アーキテクチャ
@@ -18,7 +18,7 @@ MusicMoversをDocker Composeとcloudflaredで公開するセットアップ手�
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                         インターネット                            │
-│                  https://musicmovers.figjam.com                 │
+│                  https://pc-sound2web.figjam.com                 │
 └─────────────────────────────────────────────────────────────────┘
                               ↓ ↑
 ┌─────────────────────────────────────────────────────────────────┐
@@ -38,7 +38,7 @@ MusicMoversをDocker Composeとcloudflaredで公開するセットアップ手�
 ┌─────────────────────────────────────────────────────────────────┐
 │  macOS Host                                                     │
 │  ┌──────────────────┐                                           │
-│  │  MusicMovers     │ ← BlackHole + sox                         │
+│  │  PCSound2Web     │ ← BlackHole + sox                         │
 │  │  localhost:8080  │                                           │
 │  └──────────────────┘                                           │
 └─────────────────────────────────────────────────────────────────┘
@@ -56,7 +56,7 @@ MusicMoversをDocker Composeとcloudflaredで公開するセットアップ手�
 services:
   cloudflared:
     image: cloudflare/cloudflared:latest
-    container_name: musicmovers-tunnel
+    container_name: pc-sound2web-tunnel
     restart: unless-stopped
     command: tunnel --no-autoupdate --url http://host.docker.internal:8080
     extra_hosts:
@@ -92,11 +92,11 @@ fi
 
 ```bash
 #!/bin/bash
-# MusicMovers + Cloudflare Tunnel 起動
+# PCSound2Web + Cloudflare Tunnel 起動
 
 set -e
 
-echo "Starting MusicMovers..."
+echo "Starting PCSound2Web..."
 npm run start &
 APP_PID=$!
 sleep 2
@@ -123,7 +123,7 @@ wait $APP_PID
 ### 起動
 
 ```bash
-# 1. MusicMoversを起動
+# 1. PCSound2Webを起動
 npm start
 
 # 2. 別ターミナルでトンネル起動
@@ -144,7 +144,7 @@ chmod +x start-public.sh get-tunnel-url.sh
 
 ```bash
 docker compose down
-# MusicMoversはCtrl+Cで停止
+# PCSound2WebはCtrl+Cで停止
 ```
 
 ---
@@ -197,9 +197,9 @@ Linuxの場合は `extra_hosts` の設定が必要です（docker-compose.ymlに
 docker compose logs -f cloudflared
 ```
 
-### MusicMoversに接続できない
+### PCSound2Webに接続できない
 
 ```bash
-# ホストでMusicMoversが動作しているか確認
+# ホストでPCSound2Webが動作しているか確認
 curl http://localhost:8080
 ```

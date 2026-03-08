@@ -1,4 +1,4 @@
-# MusicMovers アーキテクチャ概要
+# PCSound2Web アーキテクチャ概要
 
 macOSのシステム音声を非圧縮24bit PCMでリアルタイムにブラウザへ配信するアプリケーション。
 
@@ -9,7 +9,7 @@ macOSのシステム音声を非圧縮24bit PCMでリアルタイムにブラウ
 │                              macOS Host                                     │
 │                                                                             │
 │  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────────────────┐  │
-│  │ Application │───→│ BlackHole   │───→│          MusicMovers            │  │
+│  │ Application │───→│ BlackHole   │───→│          PCSound2Web            │  │
 │  │ (Spotify等) │    │  2ch        │    │  ┌─────────┐  ┌──────────────┐  │  │
 │  └─────────────┘    │ (仮想Audio) │    │  │   sox   │  │ Node.js      │  │  │
 │         │           └─────────────┘    │  │ Capture │─→│ HTTP+WS      │  │  │
@@ -222,7 +222,7 @@ sox stdout → Buffer蓄積 → 12,288バイトごとに分割 → WebSocket送�
 ┌─────────────────────────────────────────────────────────────────────────┐
 │  macOS Host                                                             │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
-│  │  MusicMovers (Node.js)                                            │  │
+│  │  PCSound2Web (Node.js)                                            │  │
 │  │  localhost:8080                                                   │  │
 │  └───────────────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────────────┘
@@ -233,7 +233,7 @@ sox stdout → Buffer蓄積 → 12,288バイトごとに分割 → WebSocket送�
 ## ファイル構成
 
 ```
-musicmovers/
+pc-sound2web/
 ├── src/
 │   ├── server/
 │   │   └── index.ts          # HTTPサーバー + WebSocketサーバー + sox管理
@@ -243,7 +243,7 @@ musicmovers/
 │       └── worklet-processor.js  # PCMデコード + Ring Buffer + オーディオ処理
 ├── scripts/
 │   ├── setup.sh              # 依存関係インストール
-│   ├── start-public.sh       # MusicMovers + Tunnel一括起動
+│   ├── start-public.sh       # PCSound2Web + Tunnel一括起動
 │   └── get-tunnel-url.sh     # トンネルURL取得
 ├── docker-compose.yml        # cloudflaredコンテナ
 └── docs/

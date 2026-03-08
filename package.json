@@ -1,10 +1,10 @@
 {
-  "name": "musicmovers",
+  "name": "pc-sound2web",
   "version": "1.0.0",
   "type": "module",
   "description": "Non-compressed PCM 24bit audio streaming via WebSocket",
   "bin": {
-    "audiomovers": "./bin/audiomovers"
+    "pc-sound2web": "./bin/pc-sound2web"
   },
   "scripts": {
     "start": "tsx src/server/index.ts"

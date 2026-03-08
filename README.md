@@ -1,4 +1,4 @@
-# AudioMoversClone
+# PCSound2Web
 
 macOSのシステム音声を非圧縮24bit PCMでブラウザに配信
 
@@ -32,7 +32,7 @@ Docker Desktopが必要です。
 
 ```bash
 # グローバルコマンド（どこからでも実行可能）
-audiomovers
+pc-sound2web
 
 # または従来の方法
 ./scripts/start-public.sh
@@ -40,7 +40,7 @@ audiomovers
 
 #### グローバルコマンドのインストール
 - 初回セットアップ: プロジェクトディレクトリでnpm linkを1回実行
-- 以降: どこからでもaudiomoversで起動可能
+- 以降: どこからでもpc-sound2webで起動可能
 ```bash
 npm link
 ```
@@ -50,7 +50,7 @@ npm link
 #### 手動起動(上の手順を一個ずつやる)
 
 ```bash
-# ターミナル1: MusicMovers起動
+# ターミナル1: PCSound2Web起動
 npm start
 
 # ターミナル2: トンネル起動
@@ -69,7 +69,7 @@ lsof -ti:8080 | xargs kill -9 2>/dev/null; echo "Done"
 
 # 手動起動した場合
 docker compose down
-# MusicMoversはCtrl+Cで停止
+# PCSound2WebはCtrl+Cで停止
 ```
 
 ## 環境変数

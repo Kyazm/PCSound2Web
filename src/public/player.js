@@ -1,5 +1,5 @@
 /**
- * MusicMovers Player
+ * PCSound2Web Player
  */
 
 const SAMPLE_RATE = 48000;
